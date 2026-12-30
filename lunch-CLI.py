@@ -1,8 +1,9 @@
 import random
 
 foods = []
+former_foods = "defualt"
 for i in range(1,6):
-    food = input(f"기본 음식 {i}을 입력하세요.")
+    food = input(f"기본 음식 {i}을 입력하세요: ")
     if food:
         foods.append(food)
     else: 
@@ -13,11 +14,12 @@ while True:
     print("=====================\n")
 
     print("1: 입력한 음식 출력 | 2: 랜덤 음식 추천 | 3: 음식 추가 | 4: 음식 삭제 | 0: 종료")
-    userpick = input("--- 원하는 메뉴를 선택하세요 ---")
+    print("--- 원하는 메뉴를 선택하세요 ---")
+    userpick = input()
     print("=====================\n")
 
     if userpick == "1":
-        print("입력한 음식 목록:")
+        print("입력한 음식 목록: ")
         if foods:
             for food in foods:
                 print(food)
@@ -27,7 +29,10 @@ while True:
     elif userpick == "2":
         if foods:
             random_food = random.choice(foods)
+            while ((len(foods) > 1) and (random_food == former_foods)):
+                random_food = random.choice(foods)
             print(f"랜덤 음식 추천: {random_food}")
+            former_foods = random_food
         else:
             print("음식 목록이 비어있습니다. 먼저 음식을 추가해주세요.")
 
